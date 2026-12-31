@@ -1,4 +1,4 @@
-# Porto Solar
+# FUXICÓPOLIS
 
 Jogo 3D de simulação de vida em uma cidade litorânea, direto no navegador. Comece com uma quitinete e um carrinho velho e chegue à cobertura de frente para o mar.
 
@@ -10,7 +10,7 @@ Jogo 3D de simulação de vida em uma cidade litorânea, direto no navegador. Co
 
 ## O que dá para fazer
 
-- Criar seu personagem: pele, cabelo e roupas
+- Criar seu personagem vendo cada mudança na hora: pele, cabelo e roupas
 - Andar e dirigir pela cidade, com trânsito, semáforos e pedestres
 - Trabalhar, estudar, ser promovido e fazer entregas com tempo contado
 - Cuidar de fome, energia, higiene, diversão e vida social

@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Porto Solar</title>
-<meta name="description" content="Jogo 3D de simulação de vida em uma cidade litorânea, no navegador. Você cria um personagem, anda e dirige por Porto Solar, trabalha, estuda, come, dorme, faz entregas e junta dinheiro até comprar a cobertura. Mundo aberto com dia e noite, chuva, trânsito e pedestres. Life simulator, city game, estilo The Sims com GTA sem violência.">
+<title>FUXICÓPOLIS</title>
+<meta name="description" content="Jogo 3D de simulação de vida em uma cidade litorânea, no navegador. Você cria um personagem, anda e dirige por FUXICÓPOLIS, trabalha, estuda, come, dorme, faz entregas e junta dinheiro até comprar a cobertura. Mundo aberto com dia e noite, chuva, trânsito e pedestres. Life simulator, city game, estilo The Sims com GTA sem violência.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
@@ -21,9 +21,9 @@ button:disabled{opacity:.42;cursor:not-allowed}
 [hidden]{display:none!important}
 .card{background:var(--panel);border-radius:18px;box-shadow:0 10px 30px #0004}
 /* abertura */
-#title{position:fixed;inset:0;display:flex;align-items:center;padding:24px max(5vw,16px);background:linear-gradient(90deg,#0a2430d9 0,#0a243099 42%,#0a243000 75%);overflow:auto}
+#title{touch-action:pan-y;user-select:none;position:fixed;inset:0;display:flex;align-items:center;padding:24px max(5vw,16px);background:linear-gradient(90deg,#0a2430d9 0,#0a243099 42%,#0a243000 75%);overflow:auto}
 #title>div{width:min(430px,100%);margin:auto 0}
-#title h1{font-size:clamp(46px,8vw,76px);line-height:.95;margin:0 0 10px;font-weight:700;letter-spacing:-.03em}
+#title h1{font-size:clamp(42px,6.4vw,68px);line-height:.95;margin:0 0 10px;font-weight:700;letter-spacing:-.03em}
 #title p{margin:0 0 20px;color:var(--soft);font-size:17px;max-width:38ch}
 #load{height:6px;border-radius:9px;background:#fff3;overflow:hidden}#load i{display:block;height:100%;width:4%;background:var(--coral);transition:width .2s}
 #loadt{font-size:14px;margin:8px 0 0!important}
@@ -79,13 +79,13 @@ body.touch #touch{display:block}
 body.touch #mini{width:104px;height:104px;bottom:auto;top:110px}body.touch #gps{bottom:auto;top:220px}
 body.touch #needs{bottom:auto;top:126px;width:150px;padding:9px 12px;gap:4px}body.touch .need{grid-template-columns:62px 1fr;font-size:13px}
 body.touch #prompt{top:auto;bottom:210px}body.touch #speed{bottom:270px}
-@media(max-width:760px){#toasts{top:120px;width:80vw}#needs{width:180px}#mini{width:132px;height:132px}#gps{bottom:154px}#prompt{bottom:auto;top:62%}#title{background:#0a2430b0}}
+@media(max-width:760px){#toasts{top:120px;width:80vw}#needs{width:180px}#mini{width:132px;height:132px}#gps{bottom:154px}#prompt{bottom:auto;top:62%}#title{align-items:flex-end;padding-block:12px 18px;background:linear-gradient(0deg,#0a2430f5 0,#0a2430e0 48%,#0a243000 66%)}#title>div{margin:auto 0 0}#title h1{font-size:44px;margin-bottom:6px}#title #menu,#title>div>p{margin-bottom:0}#title:has(#menu:not([hidden]))>div>p{display:none}.f{gap:6px;margin-bottom:10px}#creator .sw{flex-wrap:nowrap;overflow-x:auto;padding:5px;scrollbar-width:none}#creator .sw button{flex:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="Cidade de Porto Solar em 3D"></canvas>
+<canvas id="c" tabindex="0" aria-label="Cidade de FUXICÓPOLIS em 3D"></canvas>
 
 <div id="hud" hidden>
   <div id="obj" class="card"><b>Objetivo</b><span id="objt"></span></div>
@@ -102,7 +102,7 @@ body.touch #prompt{top:auto;bottom:210px}body.touch #speed{bottom:270px}
 </div>
 
 <div id="title"><div>
-  <h1>Porto Solar</h1>
+  <h1>FUXICÓPOLIS</h1>
   <p>Comece com uma quitinete e um carrinho velho. Trabalhe, estude, faça amigos e chegue à cobertura de frente para o mar.</p>
   <div id="loading"><div id="load"><i></i></div><p id="loadt">Carregando o motor 3D</p></div>
   <div id="menu" hidden>
@@ -263,7 +263,7 @@ P('cine','Cine Aurora','Sessões até meia-noite.',4,2,1,{col:0x8c2f3f,st:'tijol
 P('cob','Edifício Atlântico','A cobertura mais desejada da orla.',3,5,-1,{col:0xffffff,st:'hotel',fl:11,aw:0x1d6f86});
 const custom=(id,name,sub,x,z)=>places[id]={id,name,sub,x,z,custom:true};
 custom('parque','Parque das Garças','Sombra, lago e vento bom.',BC(2),BC(3)+14);
-custom('praia','Praia do Porto','Areia clara e água morna.',-46,214);
+custom('praia','Praia de FUXICÓPOLIS','Areia clara e água morna.',-46,214);
 custom('quiosque','Quiosque da Orla','Coco gelado na hora.',22,190.6);
 custom('roda','Roda-gigante','A melhor vista da cidade.',110,238);
 const byLot={};for(const p of Object.values(places))if(!p.custom)byLot[p.c+','+p.r+','+p.sx]=p;
@@ -572,7 +572,7 @@ function doAct(a,p){if(a.off)return;const cost=max(0,a.cost);if(S.money<cost){to
  const end=()=>{addN(a.eff);if(a.cost<0){S.money-=a.cost;toast('Você recebeu '+brl(-a.cost),'ok')}S.done[a.id]=D(a.id)+1;a.fx?.();checkObj();save()};
  if(!hrs)return end();act={a,p,t:0,dur:a.dur||clamp(2+hrs*.55,2.4,6),hrs,end,min0:0}}
 function startDelivery(){let d;do d=live(doorsAll);while(hypot(d[0]-pl.p.x,d[1]-pl.p.z)<90);const L=abs(d[0]-pl.p.x)+abs(d[1]-pl.p.z);mission={x:d[0],z:d[1],t:26+L/6.5,pay:round(22+L*.13)};gps=null;toast('Entrega aceita! Siga a coluna de luz.','ok')}
-function win(){toast('A cobertura é sua! Porto Solar inteira aos seus pés.','ok');toast('O jogo continua: aproveite a cidade.')}
+function win(){toast('A cobertura é sua! FUXICÓPOLIS inteira aos seus pés.','ok');toast('O jogo continua: aproveite a cidade.')}
 function checkObj(){while(S.obj<OBJ.length&&OBJ[S.obj][1]()){const o=OBJ[S.obj++];S.money+=o[2];toast(`Objetivo cumprido! +${brl(o[2])}`,'ok');chime();const p=OBJ[S.obj]?.[3];if(p&&!mission)gps=places[p]}}
 
 /* ---------- painel ---------- */
@@ -595,11 +595,11 @@ const mini=$('#mini'),mg2=mini.getContext('2d');
 function drawMini(){const g=mg2,s=1.55,x=pl.p.x,z=pl.p.z;g.save();g.clearRect(0,0,344,344);g.beginPath();g.arc(172,172,172,0,7);g.clip();g.fillStyle='#93b57a';g.fillRect(0,0,344,344);g.translate(172,172);g.scale(s,s);g.translate(-mx(x),-mz(z));g.drawImage(mapC,0,0);for(const p of Object.values(places))dot(g,mx(p.x),mz(p.z),6,isHome(p)?'#2a7de0':'#e08a1e');if(!drive)dot(g,mx(my.p.x),mz(my.p.z),6,'#1f9a8f');g.restore();
  const t=goal();if(t){let dx=(t.x-x)*MS*s,dz=(t.z-z)*MS*s,d=hypot(dx,dz);if(d>152){dx*=152/d;dz*=152/d}dot(g,172+dx,172+dz,14,'#ff4a26')}
  g.save();g.translate(172,172);g.rotate(PI-(drive?my.h:pl.h));g.beginPath();g.moveTo(0,-17);g.lineTo(12,13);g.lineTo(0,6);g.lineTo(-12,13);g.closePath();g.fillStyle='#12323c';g.strokeStyle='#fff';g.lineWidth=5;g.stroke();g.fill();g.restore()}
-function openMap(){openPanel('Mapa de Porto Solar','Escolha um lugar e siga a coluna de luz.',s=>{const c=el('canvas',{id:'big',width:mapC.width,height:mapC.height}),g=c.getContext('2d');g.drawImage(mapC,0,0);g.font='600 21px Outfit,sans-serif';g.textAlign='center';for(const p of Object.values(places)){dot(g,mx(p.x),mz(p.z),10,isHome(p)?'#2a7de0':'#e08a1e')}g.lineWidth=5;g.strokeStyle='#fff';g.fillStyle='#12323c';
+function openMap(){openPanel('Mapa de FUXICÓPOLIS','Escolha um lugar e siga a coluna de luz.',s=>{const c=el('canvas',{id:'big',width:mapC.width,height:mapC.height}),g=c.getContext('2d');g.drawImage(mapC,0,0);g.font='600 21px Outfit,sans-serif';g.textAlign='center';for(const p of Object.values(places)){dot(g,mx(p.x),mz(p.z),10,isHome(p)?'#2a7de0':'#e08a1e')}g.lineWidth=5;g.strokeStyle='#fff';g.fillStyle='#12323c';
   const short={home:'Quitinete',padaria:'Padaria',pizza:'Pizzaria',moda:'Ateliê',auto:'Carros',mercado:'Mercado',gym:'Academia',hosp:'Hospital',work:'Horizonte',bib:'Biblioteca',cine:'Cinema',cob:'Atlântico',parque:'Parque',praia:'Praia',quiosque:'Quiosque',roda:'Roda-gigante'};for(const p of Object.values(places)){const ly=mz(p.z)+(p.id==='work'||p.id==='home'?31:-15);g.strokeText(short[p.id],mx(p.x),ly);g.fillText(short[p.id],mx(p.x),ly)}dot(g,mx(pl.p.x),mz(pl.p.z),13,'#ff4a26');
   const to=p=>{gps=p;closePanel();toast('GPS: '+p.name)};c.onclick=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*420-210,z=(e.clientY-r.top)/r.height*510-210;to(Object.values(places).sort((a,b)=>hypot(a.x-x,a.z-z)-hypot(b.x-x,b.z-z))[0])};
   const l=el('div',{className:'gl'});for(const p of Object.values(places)){const b=el('button',{textContent:p.name});b.onclick=()=>to(p);l.append(b)}const cb=el('button',{textContent:'Meu carro'});cb.onclick=()=>to({name:'Meu carro',x:my.p.x,z:my.p.z});l.append(cb);s.append(c,l)})}
-function openMenu(){openPanel(S.name,`${JOBS[S.job]} em Porto Solar`,s=>{const d=el('dl');for(const[a,b]of[['Dia',S.day],['Estudo',S.know],['Físico',S.fit],['Entregas',D('entrega')],['Conversas',D('papo')],['Moradia',S.cob?'Cobertura no Atlântico':'Quitinete'],['Andar','W A S D, Shift corre, Espaço pula'],['Olhar','Clique e mova o mouse, roda aproxima'],['Usar e conversar','E'],['Entrar ou sair do carro','F'],['No carro','Espaço é freio de mão, H buzina'],['Mapa','M']])d.append(el('dt',{textContent:a}),el('dd',{textContent:b}));
+function openMenu(){openPanel(S.name,`${JOBS[S.job]} em FUXICÓPOLIS`,s=>{const d=el('dl');for(const[a,b]of[['Dia',S.day],['Estudo',S.know],['Físico',S.fit],['Entregas',D('entrega')],['Conversas',D('papo')],['Moradia',S.cob?'Cobertura no Atlântico':'Quitinete'],['Andar','W A S D, Shift corre, Espaço pula'],['Olhar','Clique e mova o mouse, roda aproxima'],['Usar e conversar','E'],['Entrar ou sair do carro','F'],['No carro','Espaço é freio de mão, H buzina'],['Mapa','M']])d.append(el('dt',{textContent:a}),el('dd',{textContent:b}));
  const q=el('button',{textContent:'Gráficos: '+QN[ql]});q.onclick=()=>{setQ((ql+1)%3);q.textContent='Gráficos: '+QN[ql]};const m=el('button',{textContent:'Som: '+(mute?'desligado':'ligado')});m.onclick=()=>{mute=!mute;if(master)master.gain.value=mute?0:.5;m.textContent='Som: '+(mute?'desligado':'ligado')};
  const r=el('button',{textContent:'Guinchar meu carro (R$ 20)',disabled:S.money<20||!!drive});r.onclick=()=>{S.money-=20;const dx=pl.p.x,dz=LN(round((pl.p.z+180)/60));my.p.set(clamp(dx,-180,180),0,dz+5.8);my.h=PI/2;my.vel.set(0,0,0);gps={name:'Meu carro',x:my.p.x,z:my.p.z};closePanel();toast('Seu carro está na rua mais próxima')};
  s.append(d,el('div',{className:'btns'},el('button',{className:'go',textContent:'Voltar ao jogo',onclick:closePanel}),q,m,r))})}
@@ -675,9 +675,10 @@ function stepPeds(dt){const cp=camera.position,hn=STY.map(()=>0);let vn=0;peds.f
 
 /* ---------- câmera ---------- */
 function clip(t,d,dist){let m=dist;for(const b of boxes){let a=0,z=m;const s=[[t.x,d.x,b.x0-.3,b.x1+.3],[t.y,d.y,-1,b.h+.3],[t.z,d.z,b.z0-.3,b.z1+.3]];let ok=true;for(const[o,v,lo,hi]of s){if(abs(v)<1e-6){if(o<lo||o>hi){ok=false;break}continue}let p=(lo-o)/v,q=(hi-o)/v;if(p>q)[p,q]=[q,p];a=max(a,p);z=min(z,q);if(a>z){ok=false;break}}if(ok&&a<m)m=a}return max(.7,m-.15)}
-const tgt=V(),cd=V();
+const tgt=V(),cd=V(),pv={y:0};
 function stepCam(dt){if(act&&S){const p=act.p,u=act.t/act.dur;if(act.a.ride){const a=wheel.rotation.z-PI/2,r=19;const e=-PI/2+u*2*PI;wheel.rotation.z=e-(-PI/2);camera.position.set(110+cos(e)*r+Math.cos(u*3)*0,23.5+sin(e)*r-1.1,257-1.9);const an=PI+(u-.5)*2.3;tgt.set(110+sin(an)*100,8,257+cos(an)*100);camera.lookAt(tgt)}else if(p.custom){const a=2.4+u*.9;camera.position.set(p.x+sin(a)*17,8+u*3,p.z+cos(a)*17);tgt.set(p.x,1.5,p.z+3);camera.lookAt(tgt)}else{camera.position.set(p.x-9+u*13,4.5+u*4,p.z+13);tgt.set(p.x,min(9,p.h*.45),p.z-5);camera.lookAt(tgt)}focus.set(p.x,0,p.z);return}
- if(!S){const a=simT*.035+.5;camera.position.set(cos(a)*70+20,30+sin(a*1.7)*8,150+sin(a)*62);tgt.set(20,16,40);const n=clip(tgt,cd.copy(camera.position).sub(tgt).normalize(),999);if(n<200&&camera.position.y<60)camera.position.y=62;camera.lookAt(tgt);focus.set(20,0,110);return}
+ if(!S){const w=innerWidth,h=innerHeight,m=w<=760,dx=.52,dz=.854,q=m?7.6:4.5,X=79,Z=191.5;pose(pl.o.j,0,0);pl.o.g.position.set(X,.16,Z);pl.o.g.rotation.y=Math.atan2(-dx,-dz)+pv.y+sin(simT*.6)*.18;
+  camera.position.set(X-dx*q,1.45,Z-dz*q);camera.fov=36;camera.setViewOffset(w,h,m?0:-w*.2,m?h*.255:0,w,h);tgt.set(X,1.02,Z);camera.lookAt(tgt);focus.set(X,0,Z);return}
  cam.man-=dt;if(drive){if(cam.man<0&&abs(my.speed)>1.5){cam.yaw+=angd(cam.yaw,my.h+(my.speed<-1?0:PI))*(1-Math.exp(-dt*2.8));cam.pitch=lerp(cam.pitch,.2,dt*1.5)}}else if(cam.man<0&&pl.v>1){const w=pl.h+PI,d=angd(cam.yaw,w);if(abs(d)<2.2)cam.yaw+=d*dt*.9}
  tgt.set(pl.p.x,pl.y+(drive?1.35:1.5),pl.p.z);if(!drive){tgt.x+=cos(cam.yaw)*.35;tgt.z-=sin(cam.yaw)*.35}cd.set(sin(cam.yaw)*cos(cam.pitch),sin(cam.pitch),cos(cam.yaw)*cos(cam.pitch));const dd=clip(tgt,cd,cam.d);cam.cd=dd<cam.cd?dd:lerp(cam.cd,dd,1-Math.exp(-dt*5));camera.position.copy(tgt).addScaledVector(cd,cam.cd);camera.position.y=max(camera.position.y,groundY(camera.position.x,camera.position.z)+.25);camera.lookAt(tgt);
  const fv=drive?58+clamp(abs(my.speed)*.5,0,16):58;if(abs(fv-camera.fov)>.05){camera.fov=lerp(camera.fov,fv,dt*3);camera.updateProjectionMatrix()}focus.set(pl.p.x-sin(cam.yaw)*28,0,pl.p.z-cos(cam.yaw)*28)}
@@ -716,8 +717,9 @@ function frame(dt){simT+=dt;U.t.value=simT;
  if((fr++)%(fancy?2:3)===0)renderer.shadowMap.needsUpdate=true;
  if(fancy)composer.render(dt);else renderer.render(scene,camera)}
 /* começo */
-function start(s){S=s;S.n={...fresh().n,...S.n};pl.o.set(S.look);pl.p.set(S.x,0,S.z);pl.y=.16;my.set(S.car,S.carCol);if(S.cx!=null){my.p.set(S.cx,0,S.cz);my.h=S.ch}$('#title').hidden=true;$('#hud').hidden=false;cam.yaw=PI;audio();cv.focus();toast(`Oi, ${S.name}! Sua vida em Porto Solar começa aqui.`);if(!mobile)toast('W A S D anda, E usa, F entra no carro, M abre o mapa');gps=places[OBJ[S.obj]?.[3]]||null;rainGoal=0}
-const nw=fresh();for(const w of document.querySelectorAll('#creator .sw')){const k=w.dataset.k;swatches(w,k,{skin:SK,hair:HR,top:TP,pants:PT,style:STY}[k],nw.look)}
+function start(s){S=s;camera.clearViewOffset();camera.fov=58;camera.updateProjectionMatrix();S.n={...fresh().n,...S.n};pl.o.set(S.look);pl.p.set(S.x,0,S.z);pl.y=.16;my.set(S.car,S.carCol);if(S.cx!=null){my.p.set(S.cx,0,S.cz);my.h=S.ch}$('#title').hidden=true;$('#hud').hidden=false;cam.yaw=PI;audio();cv.focus();toast(`Oi, ${S.name}! Sua vida em FUXICÓPOLIS começa aqui.`);if(!mobile)toast('W A S D anda, E usa, F entra no carro, M abre o mapa');gps=places[OBJ[S.obj]?.[3]]||null;rainGoal=0}
+const nw=fresh();for(const w of document.querySelectorAll('#creator .sw')){const k=w.dataset.k;swatches(w,k,{skin:SK,hair:HR,top:TP,pants:PT,style:STY}[k],nw.look,()=>{pl.o.set(nw.look);if(k==='style'||k==='hair')pv.y=.5})}
+pl.o.set(nw.look);{const t=$('#title');let d=null;t.addEventListener('pointerdown',e=>{if(!e.target.closest('button,input,label'))d=e.clientX});addEventListener('pointermove',e=>{if(d!=null&&!S){pv.y+=(e.clientX-d)*.012;d=e.clientX}});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>d=null)}
 $('#novo').onclick=()=>{nw.name=$('#nome').value.trim()||'Alex';nw.x=places.home.x;nw.z=places.home.z+.5;start(nw);save()};
 if(load?.n){$('#cont').hidden=false;$('#cont').textContent=`Continuar com ${load.name}, dia ${load.day}`;$('#cont').onclick=()=>start(load);$('#novo').className=''}
 await prog(96,'Acendendo o sol');resize();frame(.016);renderer.compile(scene,camera);await prog(100,'Pronto');$('#loading').hidden=true;$('#menu').hidden=false;
