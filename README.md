@@ -22,7 +22,7 @@ O progresso fica salvo no próprio navegador.
 
 ## Como jogar
 
-**[Jogar agora](https://llarasouzan.github.io/porto-solar/)**
+**[Jogar agora](https://llarasouzan.github.io/Jogo-simulacao/)**
 
 Também dá para baixar o `index.html` e abrir no navegador. É preciso ter internet, porque o motor 3D é carregado de um CDN.
 
